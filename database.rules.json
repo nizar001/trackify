@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "sessions": {
+      "$sid": {
+        ".read": "auth != null && data.child('members').child(auth.uid).exists()",
+        ".write": "auth != null && !data.exists() && newData.child('ownerUid').val() === auth.uid && newData.child('active').val() === true",
+        "members": {
+          "$uid": {
+            ".read": "auth != null && root.child('sessions').child($sid).child('members').child(auth.uid).exists()",
+            ".write": "auth != null && auth.uid === $uid && root.child('sessions').child($sid).child('active').val() === true && (data.exists() || root.child('sessions').child($sid).child('members').numChildren() < 2)"
+          }
+        },
+        "locations": {
+          "$uid": {
+            ".read": "auth != null && root.child('sessions').child($sid).child('members').child(auth.uid).exists()",
+            ".write": "auth != null && auth.uid === $uid && root.child('sessions').child($sid).child('members').child(auth.uid).exists() && root.child('sessions').child($sid).child('active').val() === true"
+          }
+        }
+      }
+    },
+    "privateHistory": {
+      "$sid": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid && root.child('sessions').child($sid).child('members').child(auth.uid).exists()",
+          ".write": "auth != null && auth.uid === $uid && root.child('sessions').child($sid).child('members').child(auth.uid).exists() && root.child('sessions').child($sid).child('active').val() === true"
+        }
+      }
+    }
+  }
+}

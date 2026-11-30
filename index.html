@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eaf7ff" />
+  <meta name="description" content="TRACKIFY — berbagi lokasi dengan persetujuan." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/style.css" />
+  <title>TRACKIFY — Live Location</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><img src="/assets/logo.png" onerror="this.style.display='none'" alt="TRACKIFY logo"><span>TRACK<span class="pink">IFY</span></span></a>
+    <div id="account" class="account">Belum login</div>
+  </header>
+
+  <main class="shell">
+    <section id="loginView" class="hero card">
+      <div class="eyebrow">LOCATION, CONNECTED</div>
+      <h1>Temukan satu sama lain.<br><span class="gradient">Dengan izin, selalu.</span></h1>
+      <p class="muted">Berbagi lokasi secara langsung dengan orang yang kamu undang. Kedua akun harus login dan menyetujui sesi.</p>
+      <button id="loginBtn" class="primary">Lanjut dengan Google</button>
+      <p class="tiny">Lokasi tidak dibagikan sebelum kamu menekan tombol mulai dan memberikan izin perangkat.</p>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="welcome">
+        <div><div class="eyebrow">TRACKIFY SPACE</div><h1>Dashboard</h1><p class="muted">Kelola sesi berbagi lokasi kamu.</p></div>
+        <button id="logoutBtn" class="ghost">Keluar</button>
+      </div>
+
+      <div class="grid">
+        <article class="card action-card">
+          <div class="icon sky">↗</div><h2>Buat Link</h2>
+          <p class="muted">Buat sesi pribadi dan undang satu orang untuk berbagi lokasi dua arah.</p>
+          <button id="createBtn" class="primary">Buat sesi baru</button>
+          <div id="inviteBox" class="invite" hidden>
+            <label>Link undangan</label>
+            <div class="copy-row"><input id="inviteLink" readonly><button id="copyBtn" class="small">Salin</button></div>
+            <p class="tiny">Bagikan hanya kepada orang yang kamu percaya.</p>
+          </div>
+        </article>
+
+        <article class="card action-card">
+          <div class="icon pink-bg">◎</div><h2>Gabung Sesi</h2>
+          <p class="muted">Jika kamu membuka link undangan, sesi akan muncul di sini.</p>
+          <button id="joinBtn" class="secondary">Gabung dengan link ini</button>
+          <p id="joinInfo" class="tiny"></p>
+        </article>
+      </div>
+
+      <article class="card session-card">
+        <div class="section-head"><div><div class="eyebrow">LIVE CONNECTION</div><h2>Sesi aktif</h2></div><span id="sessionStatus" class="status">Belum ada sesi</span></div>
+        <div id="sessionEmpty" class="empty">Buat sesi baru atau buka link undangan untuk mulai.</div>
+        <div id="sessionPanel" hidden>
+          <div class="session-meta"><span id="sessionId"></span><span id="memberCount"></span></div>
+          <div class="map-wrap"><div id="map"></div></div>
+          <div id="people" class="people"></div>
+          <div class="controls">
+            <button id="startBtn" class="primary">Aktifkan lokasi saya</button>
+            <button id="stopBtn" class="secondary" disabled>Jeda lokasi saya</button>
+            <button id="endBtn" class="danger" hidden>Akhiri sesi</button>
+          </div>
+          <p class="tiny">Saat aktif, aplikasi menampilkan notifikasi/indikator lokasi sesuai kemampuan perangkat. Kamu bisa berhenti kapan saja.</p>
+        </div>
+      </article>
+
+      <article class="card history-card">
+        <div class="section-head"><div><div class="eyebrow">YOUR TIMELINE</div><h2>Data lokasi</h2></div></div>
+        <p class="muted">Riwayat dibuat otomatis saat lokasi kamu aktif dalam sesi. Pilih rentang tanggal untuk melihat catatan.</p>
+        <div class="filters"><label>Dari <input id="dateFrom" type="date"></label><label>Sampai <input id="dateTo" type="date"></label><button id="historyBtn" class="secondary">Tampilkan</button></div>
+        <div id="historyList" class="history-list"><p class="tiny">Belum ada riwayat yang ditampilkan.</p></div>
+      </article>
+    </section>
+    <footer>TRACKIFY <span>•</span> Berbagi lokasi dengan persetujuan</footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
